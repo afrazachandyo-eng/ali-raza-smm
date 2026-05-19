@@ -56,36 +56,36 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function Trust() {
   return (
-    <section className="py-24 relative overflow-hidden bg-black">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+    <section className="py-24 relative overflow-hidden bg-bg-surface">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(59,130,246,0.03),_transparent_40%)]" />
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-20">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="text-center p-8 rounded-[2rem] glass-dark border border-white/5 hover:border-white/10 transition-colors"
+              className="text-center p-8 rounded-3xl glass hover:bg-white/[0.05] transition-all duration-500 group"
             >
-              <stat.icon className="w-8 h-8 text-brand-purple mx-auto mb-4 opacity-50" />
-              <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">
+              <stat.icon className="w-6 h-6 text-brand-blue mx-auto mb-4 opacity-40 group-hover:opacity-100 transition-opacity" />
+              <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2 tracking-tight">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{stat.label}</div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">{stat.label}</div>
             </motion.div>
           ))}
         </div>
 
-        <div className="flex flex-col items-center">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-zinc-500 mb-10">Trusted By Industry Leaders</p>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-30 invert">
-             {/* Mock client logos */}
-             <div className="text-2xl font-black italic tracking-tighter">FORBES</div>
-             <div className="text-2xl font-black italic tracking-tighter">TECHCRUNCH</div>
-             <div className="text-2xl font-black italic tracking-tighter">VOGUE</div>
-             <div className="text-2xl font-black italic tracking-tighter">NIKE</div>
-             <div className="text-2xl font-black italic tracking-tighter">REDBULL</div>
+        <div className="flex flex-col items-center pt-16 border-t border-white/[0.05]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-text-muted mb-12">Empowering The World's Best Creators</p>
+          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-20 grayscale hover:opacity-50 transition-all duration-700">
+             <div className="text-2xl font-display font-black tracking-tighter">FORBES</div>
+             <div className="text-2xl font-display font-black tracking-tighter">TECHCRUNCH</div>
+             <div className="text-2xl font-display font-black tracking-tighter">VOGUE</div>
+             <div className="text-2xl font-display font-black tracking-tighter">NIKE</div>
+             <div className="text-2xl font-display font-black tracking-tighter">REDBULL</div>
           </div>
         </div>
       </div>

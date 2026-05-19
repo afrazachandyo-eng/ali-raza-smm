@@ -5,81 +5,46 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-12">
       {/* Background Cinematic Lighting */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-purple/20 rounded-full blur-[120px] animate-pulse hidden lg:block" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px] animate-pulse delay-700 hidden lg:block" />
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[140px] animate-pulse hidden lg:block" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-brand-purple/5 rounded-full blur-[140px] animate-pulse delay-700 hidden lg:block" />
       
-      {/* Floating Elements - Only visible on medium screens and up */}
-      <motion.div 
-        animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-40 left-[10%] hidden xl:block"
-      >
-        <div className="glass p-4 rounded-2xl flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center">
-            <Instagram className="w-5 h-5 text-pink-500" />
-          </div>
-          <div>
-            <div className="text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Engagement</div>
-            <div className="text-sm font-bold text-white">+142% </div>
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div 
-        animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-40 right-[10%] hidden xl:block"
-      >
-        <div className="glass p-4 rounded-2xl flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
-            <Youtube className="w-5 h-5 text-red-500" />
-          </div>
-          <div>
-            <div className="text-[10px] text-zinc-400 font-medium uppercase tracking-wider">Monthly Views</div>
-            <div className="text-sm font-bold text-white">5.2M+</div>
-          </div>
-        </div>
-      </motion.div>
-
       <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full border border-white/10 glass-dark mb-6 md:mb-8">
-            <Sparkles className="w-4 h-4 text-brand-purple" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">Award Winning Strategy</span>
+          <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full border border-white/10 glass mb-6 md:mb-8">
+            <Sparkles className="w-4 h-4 text-brand-blue" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted">High-Ticket Growth Partner</span>
           </div>
           
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tight leading-[1.1] md:leading-[0.9] text-white mb-6 md:mb-8">
-            I Help Brands <br className="hidden sm:block" /> Turn <span className="sm:hidden">Attention</span>
-            <span className="hidden sm:inline text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-brand-blue to-brand-purple bg-[length:200%_auto] animate-gradient">Attention Into Revenue</span>
-            <div className="sm:hidden text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-brand-blue to-brand-purple bg-[length:200%_auto] animate-gradient">Into Revenue</div>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tight leading-[1.1] md:leading-[1] text-white mb-6 md:mb-8">
+            Scale Your Brand <br className="hidden sm:block" /> 
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-blue to-white bg-[length:200%_auto] animate-gradient">With Cinematic Strategy</span>
           </h1>
           
-          <p className="max-w-2xl mx-auto text-base md:text-xl text-zinc-400 font-medium mb-8 md:mb-10 leading-relaxed">
-            Stop posting, start growing. We craft cinematic social media strategies that dominate 
-            the algorithm and convert followers into high-ticket clients.
+          <p className="max-w-2xl mx-auto text-base md:text-xl text-text-secondary font-medium mb-8 md:mb-10 leading-relaxed">
+            We don't just post content. We build ecosystems of attention that convert strangers into loyal clients through high-end production and data-driven strategy.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <motion.a
               href="#portfolio"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto px-10 py-5 rounded-2xl bg-white text-black font-bold flex items-center justify-center space-x-2 group transition-all cursor-pointer"
+              whileHover={{ scale: 1.02, y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full sm:w-auto px-10 py-5 rounded-xl bg-white text-bg-main font-bold flex items-center justify-center space-x-2 group transition-all cursor-pointer shadow-xl shadow-white/5"
             >
-              <span>View My Work</span>
+              <span>Explore My Work</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </motion.a>
             <motion.a
               href="#contact"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto px-10 py-5 rounded-2xl glass border-white/10 text-white font-bold hover:bg-white/10 transition-all cursor-pointer"
+              whileHover={{ scale: 1.02, y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full sm:w-auto px-10 py-5 rounded-xl bg-bg-surface border border-white/10 text-white font-bold backdrop-blur-md hover:bg-bg-card transition-all cursor-pointer shadow-xl"
             >
-              Start Your Project
+              Partner With Us
             </motion.a>
           </div>
         </motion.div>

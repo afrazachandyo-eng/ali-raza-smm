@@ -70,23 +70,23 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="py-32 bg-black relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="services" className="py-32 bg-bg-main relative">
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.03),_transparent_40%)]" />
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex flex-col items-center text-center mb-24">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-brand-purple font-display font-bold uppercase tracking-[0.4em] text-xs mb-4"
+            className="text-brand-blue font-display font-bold uppercase tracking-[0.4em] text-[10px] mb-4"
           >
-            Our Expertise
+            Digital Ecosystems
           </motion.div>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6 tracking-tight">
-            Comprehensive Growth Solutions
+          <h2 className="text-4xl md:text-6xl font-display font-bold text-white tracking-tight mb-6">
+            Engineered For Impact
           </h2>
-          <p className="text-zinc-500 max-w-2xl text-lg font-medium">
-            We don't just manage accounts; we build digital ecosystems that generate 
-            consistent growth and scalable revenue.
+          <p className="text-text-secondary max-w-2xl text-lg font-medium">
+            We don't just manage accounts. We architect digital presences that command respect and drive high-ticket conversions.
           </p>
         </div>
 
@@ -98,20 +98,16 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
               viewport={{ once: true }}
-              whileHover={{ y: -10 }}
-              className="group relative p-8 rounded-[2.5rem] glass-dark border border-white/5 hover:border-white/20 transition-all duration-500 cursor-pointer overflow-hidden"
+              className="group relative p-8 rounded-[2rem] glass hover:bg-white/[0.04] transition-all duration-500 cursor-pointer border border-white/[0.05] hover:border-white/[0.1]"
             >
-              {/* Background Glow */}
-              <div className={`absolute -right-10 -bottom-10 w-40 h-40 bg-gradient-to-br ${service.color} rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-              
               <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl glass mb-6 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
-                  <service.icon className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-xl bg-white/[0.03] border border-white/[0.05] mb-8 flex items-center justify-center group-hover:bg-brand-blue/10 group-hover:border-brand-blue/20 transition-all duration-500">
+                  <service.icon className="w-5 h-5 text-brand-blue" />
                 </div>
-                <h3 className="text-xl font-display font-bold text-white mb-4 group-hover:text-brand-purple transition-colors">
+                <h3 className="text-xl font-display font-bold text-white mb-4 group-hover:text-brand-blue transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed font-medium">
+                <p className="text-text-muted text-sm leading-relaxed font-medium">
                   {service.desc}
                 </p>
               </div>

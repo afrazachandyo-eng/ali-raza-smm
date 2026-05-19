@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useForm } from 'react-hook-form';
-import { Send, CheckCircle2, User, Building2, Mail, Phone, DollarSign, Globe2, MessageSquare, Sparkles, Zap } from 'lucide-react';
+import { Send, CheckCircle2, User, Building2, Mail, Phone, DollarSign, Globe2, MessageSquare, Sparkles, Zap, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/src/lib/utils';
 
@@ -62,7 +62,7 @@ export default function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <section id="contact" className="py-32 bg-black">
+      <section id="contact" className="py-32 bg-bg-main">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -88,54 +88,54 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="contact" className="py-32 bg-black relative">
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section id="contact" className="py-32 bg-bg-main relative pt-24">
+      <div className="absolute top-0 right-0 w-full h-[600px] bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.05),_transparent_70%)] pointer-events-none" />
       
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <div className="lg:sticky lg:top-32">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-brand-purple font-display font-bold uppercase tracking-[0.4em] text-xs mb-4"
+              className="text-brand-blue font-display font-bold uppercase tracking-[0.4em] text-[10px] mb-4"
             >
-              Apply Now
+              Partner Inquiry
             </motion.div>
-            <h2 className="text-5xl md:text-7xl font-display font-bold text-white mb-8 tracking-tighter leading-[0.9]">
-              Let’s Build <br />
-              <span className="text-zinc-600">Something</span> <br />
-              Exceptional.
+            <h2 className="text-5xl md:text-7xl font-display font-bold text-white mb-8 tracking-tighter leading-tight">
+              Scale Your <br />
+              <span className="text-text-muted">Digital</span> <br />
+              Legacy.
             </h2>
             
-            {/* Dynamic Message Box */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeField}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="p-6 rounded-3xl bg-brand-purple/10 border border-brand-purple/20 mb-10 min-h-[100px] flex items-center"
+                className="p-8 rounded-[2rem] glass border border-white/[0.05] mb-12 min-h-[120px] flex items-center"
               >
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 rounded-full bg-brand-purple flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5 text-white" />
+                <div className="flex items-start space-x-5">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5 text-brand-blue" />
                   </div>
-                  <p className="text-white font-medium italic leading-relaxed">
+                  <p className="text-text-secondary font-medium italic leading-relaxed text-lg">
                     "{guideMessages[activeField] || guideMessages.default}"
                   </p>
                 </div>
               </motion.div>
             </AnimatePresence>
             
-            <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 opacity-60">
               {[
-                { icon: CheckCircle2, text: 'Custom Growth Roadmap' },
-                { icon: CheckCircle2, text: 'Direct Access to Ali Raza' },
-                { icon: CheckCircle2, text: 'Weekly Strategy Calls' }
+                { icon: CheckCircle2, text: 'Custom Strategy Roadmap' },
+                { icon: CheckCircle2, text: 'Direct Access Support' },
+                { icon: CheckCircle2, text: 'Cinematic Production' },
+                { icon: CheckCircle2, text: 'Scale Acceleration' }
               ].map((item, i) => (
-                <div key={i} className="flex items-center space-x-3 text-white font-bold">
-                  <item.icon className="w-5 h-5 text-brand-purple" />
+                <div key={i} className="flex items-center space-x-3 text-white text-sm font-bold">
+                  <item.icon className="w-4 h-4 text-brand-blue" />
                   <span>{item.text}</span>
                 </div>
               ))}
@@ -146,151 +146,138 @@ export default function ContactForm() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="p-10 rounded-[3rem] glass border border-white/10 shadow-2xl shadow-brand-purple/5"
+            className="p-10 md:p-14 rounded-[3rem] glass border border-white/[0.05] shadow-2xl"
           >
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                   <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">Step 1 — Full Name</label>
+                   <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Full Name</label>
                    <div className="relative">
-                      <User className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
+                      <User className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                       <input 
                         {...register('fullName', { required: true })}
                         onFocus={() => handleFocus('fullName')}
                         onBlur={() => handleFocus('default')}
                         className={cn(
-                          "w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple focus:ring-1 focus:ring-brand-purple outline-none transition-all duration-300",
-                          errors.fullName && "border-red-500/50"
+                          "w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-6 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500",
+                          errors.fullName && "border-red-500/30"
                         )}
                         placeholder="e.g. John Doe"
                       />
                    </div>
                 </div>
                 <div>
-                   <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">Business Name</label>
+                   <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Organization</label>
                    <div className="relative">
-                      <Building2 className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
+                      <Building2 className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                       <input 
                         {...register('companyName')}
                         onFocus={() => handleFocus('companyName')}
                         onBlur={() => handleFocus('default')}
-                        className="w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple focus:ring-1 focus:ring-brand-purple outline-none transition-all"
-                        placeholder="Optional"
+                        className="w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-6 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500"
+                        placeholder="Brand or Agency"
                       />
                    </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                   <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">Email Address</label>
+                   <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Email</label>
                    <div className="relative">
-                      <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
+                      <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                       <input 
                         {...register('email', { required: true })}
                         onFocus={() => handleFocus('email')}
                         onBlur={() => handleFocus('default')}
                         type="email"
                         className={cn(
-                          "w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple focus:ring-1 focus:ring-brand-purple outline-none transition-all",
-                          errors.email && "border-red-500/50"
+                          "w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-6 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500",
+                          errors.email && "border-red-500/30"
                         )}
-                        placeholder="hello@example.com"
+                        placeholder="john@studio.com"
                       />
                    </div>
                 </div>
                 <div>
-                   <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">WhatsApp Number</label>
+                   <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Contact Number</label>
                    <div className="relative">
-                      <Phone className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
+                      <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                       <input 
                         {...register('phoneNumber')}
                         onFocus={() => handleFocus('phoneNumber')}
                         onBlur={() => handleFocus('default')}
-                        className="w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple focus:ring-1 focus:ring-brand-purple outline-none transition-all"
-                        placeholder="+92..."
+                        className="w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-6 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500"
+                        placeholder="+1 (555) 000-0000"
                       />
                    </div>
                 </div>
               </div>
 
-              <div>
-                 <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">Target Service</label>
-                 <div className="relative">
-                    <Zap className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
-                    <select 
-                      {...register('service')}
-                      onFocus={() => handleFocus('service')}
-                      onBlur={() => handleFocus('default')}
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple outline-none transition-all appearance-none cursor-pointer"
-                    >
-                      <option className="bg-zinc-900" value="">Choose a path...</option>
-                      <option className="bg-zinc-900" value="social-management">Full Social Management</option>
-                      <option className="bg-zinc-900" value="short-form">Short Form Content (Viral Reels)</option>
-                      <option className="bg-zinc-900" value="strategy">Content Strategy & Consulting</option>
-                      <option className="bg-zinc-900" value="branding">Brand Identity & Positioning</option>
-                    </select>
-                 </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Growth Path</label>
+                  <div className="relative">
+                      <Zap className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                      <select 
+                        {...register('service')}
+                        onFocus={() => handleFocus('service')}
+                        onBlur={() => handleFocus('default')}
+                        className="w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-12 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500 appearance-none cursor-pointer"
+                      >
+                        <option className="bg-bg-main" value="">Select Service...</option>
+                        <option className="bg-bg-main" value="social-management">Full Ecosystem Management</option>
+                        <option className="bg-bg-main" value="short-form">Cinematic Short-Form Production</option>
+                        <option className="bg-bg-main" value="strategy">Scale Architecture & Strategy</option>
+                        <option className="bg-bg-main" value="branding">Visual Identity & Authority</option>
+                      </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Engagement Scale</label>
+                  <div className="relative">
+                      <DollarSign className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                      <select 
+                        {...register('budgetRange')}
+                        onFocus={() => handleFocus('budgetRange')}
+                        onBlur={() => handleFocus('default')}
+                        className="w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-5 pl-14 pr-12 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500 appearance-none cursor-pointer"
+                      >
+                        <option className="bg-bg-main" value="">Select monthly scale...</option>
+                        <option className="bg-bg-main" value="100-300">$100 - $300 (Starter)</option>
+                        <option className="bg-bg-main" value="300-1k">$300 - $1,000 (Accelerator)</option>
+                        <option className="bg-bg-main" value="1k-3k">$1,000 - $3,000 (Elite)</option>
+                        <option className="bg-bg-main" value="3k+">$3,000+ (Enterprise)</option>
+                      </select>
+                  </div>
+                </div>
               </div>
 
               <div>
-                 <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4 italic">Monthly Investment Range</label>
+                 <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-text-muted mb-3 px-1">Project Ambitions</label>
                  <div className="relative">
-                    <DollarSign className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
-                    <select 
-                      {...register('budgetRange')}
-                      onFocus={() => handleFocus('budgetRange')}
-                      onBlur={() => handleFocus('default')}
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-5 md:py-4 pl-14 pr-6 text-white text-sm focus:border-brand-purple outline-none transition-all appearance-none cursor-pointer"
-                    >
-                      <option className="bg-zinc-900" value="">Select monthly scale</option>
-                      <option className="bg-zinc-900" value="100-300">$100 - $300 (Starter)</option>
-                      <option className="bg-zinc-900" value="300-1k">$300 - $1,000 (Accelerator)</option>
-                      <option className="bg-zinc-900" value="1k-3k">$1,000 - $3,000 (Elite)</option>
-                      <option className="bg-zinc-900" value="3k+">$3,000+ (Enterprise)</option>
-                    </select>
-                 </div>
-              </div>
-
-              <div>
-                 <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4">Social Media / Website Links</label>
-                 <div className="relative">
-                    <Globe2 className="absolute left-4 top-4 w-4 h-4 text-zinc-600" />
-                    <textarea 
-                      {...register('socialLinks')}
-                      onFocus={() => handleFocus('socialLinks')}
-                      onBlur={() => handleFocus('default')}
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-6 text-white text-sm focus:border-brand-purple outline-none transition-all min-h-[80px]"
-                      placeholder="Instagram, YouTube, etc."
-                    />
-                 </div>
-              </div>
-
-              <div>
-                 <label className="block text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2 px-4">Primary Project Goals</label>
-                 <div className="relative">
-                    <MessageSquare className="absolute left-4 top-4 w-4 h-4 text-zinc-600" />
+                    <MessageSquare className="absolute left-6 top-6 w-4 h-4 text-text-muted" />
                     <textarea 
                       {...register('monthlyGoals')}
                       onFocus={() => handleFocus('monthlyGoals')}
                       onBlur={() => handleFocus('default')}
-                      className="w-full bg-white/5 border border-white/5 rounded-2xl py-4 pl-12 pr-6 text-white text-sm focus:border-brand-purple outline-none transition-all min-h-[120px]"
-                      placeholder="e.g. I want to reach 100k followers and generate $10k in sales..."
+                      className="w-full bg-white/[0.03] border border-white/[0.05] rounded-2xl py-6 pl-14 pr-6 text-white text-sm focus:border-brand-blue focus:bg-white/[0.05] outline-none transition-all duration-500 min-h-[160px] resize-none"
+                      placeholder="Describe your current state and target legacy..."
                     />
                  </div>
               </div>
 
               <motion.button
-                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                whileHover={{ scale: isSubmitting ? 1 : 1.01, y: -2 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.99 }}
                 disabled={isSubmitting}
                 type="submit"
                 className={cn(
-                  "w-full py-5 rounded-2xl bg-gradient-to-r from-brand-purple to-brand-blue text-white font-bold text-lg flex items-center justify-center space-x-3 shadow-xl shadow-brand-purple/20 hover:shadow-brand-purple/40 transition-all duration-500 cursor-pointer",
+                  "w-full py-6 rounded-2xl bg-white text-bg-main font-black text-lg flex items-center justify-center space-x-3 shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden relative",
                   isSubmitting && "opacity-70 cursor-not-allowed"
                 )}
               >
-                <span>{isSubmitting ? 'Processing Application...' : 'Submit Application'}</span>
+                <span>{isSubmitting ? 'Architecting Your Order...' : 'Submit Application'}</span>
                 {!isSubmitting && <Send className="w-5 h-5" />}
               </motion.button>
             </form>

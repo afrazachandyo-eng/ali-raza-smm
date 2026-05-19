@@ -36,27 +36,28 @@ export default function Navbar() {
       )}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#home" className="text-2xl font-display font-bold tracking-tighter text-white">
-          Ali <span className="text-brand-purple">Raza</span>
+        <a href="#home" className="text-2xl font-display font-bold tracking-tighter text-white group flex items-center space-x-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-purple flex items-center justify-center text-sm font-black">AR</div>
+          <span>Ali <span className="text-brand-blue">Raza</span></span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center space-x-8">
+        <div className="hidden lg:flex items-center space-x-10">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-zinc-400 hover:text-white transition-colors relative group"
+              className="text-sm font-medium text-text-secondary hover:text-white transition-colors relative group"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-brand-purple transition-all group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 w-0 h-px bg-brand-blue transition-all group-hover:w-full" />
             </a>
           ))}
           <motion.a
             href="#contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-6 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-brand-purple hover:text-white transition-all cursor-pointer"
+            whileHover={{ scale: 1.02, y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            className="px-6 py-2.5 rounded-xl bg-white text-bg-main text-sm font-bold transition-all cursor-pointer shadow-lg shadow-white/5 hover:bg-zinc-100"
           >
             Work with me
           </motion.a>
@@ -65,7 +66,7 @@ export default function Navbar() {
         {/* Mobile Menu Toggle */}
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 text-white hover:text-brand-purple transition-colors cursor-pointer"
+          className="lg:hidden p-2 text-text-secondary hover:text-white transition-colors cursor-pointer"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>

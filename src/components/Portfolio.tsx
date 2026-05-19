@@ -33,7 +33,7 @@ const projects = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="py-24 md:py-32 bg-zinc-950">
+    <section id="portfolio" className="py-24 md:py-32 bg-bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 space-y-6 md:space-y-0">
           <div className="max-w-2xl">
@@ -41,20 +41,20 @@ export default function Portfolio() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-brand-purple font-display font-bold uppercase tracking-[0.4em] text-[10px] md:text-xs mb-4"
+              className="text-brand-blue font-display font-bold uppercase tracking-[0.4em] text-[10px] md:text-xs mb-4"
             >
               Case Studies
             </motion.div>
             <h2 className="text-4xl md:text-6xl font-display font-bold text-white tracking-tight leading-tight">
-              Selected Impact & Results
+              Selected Impact
             </h2>
           </div>
           <motion.div
              whileHover={{ scale: 1.05 }}
-             className="text-zinc-500 font-medium flex items-center space-x-2 cursor-pointer group w-fit"
+             className="text-text-muted font-medium flex items-center space-x-2 cursor-pointer group w-fit hover:text-white transition-colors"
           >
-            <span className="text-sm md:text-base">View All Projects</span>
-            <ExternalLink className="w-4 h-4 group-hover:text-white transition-colors" />
+            <span className="text-sm md:text-base">View Archive</span>
+            <ExternalLink className="w-4 h-4 transition-colors" />
           </motion.div>
         </div>
 
@@ -62,59 +62,59 @@ export default function Portfolio() {
           {projects.map((project, i) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
-              className="group glass-dark rounded-[2.5rem] md:rounded-[3rem] border border-white/5 overflow-hidden hover:border-white/20 transition-all duration-700"
+              className="group glass-card rounded-[2rem] overflow-hidden hover:bg-bg-card transition-all duration-700 border border-white/[0.05] hover:border-white/[0.1]"
             >
-              <div className="relative h-64 md:h-80 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
+              <div className="relative h-64 md:h-72 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-surface/90 to-transparent z-10" />
                 <img 
                   src={project.image} 
                   alt={project.title}
-                  className="w-full h-full object-cover md:group-hover:scale-110 transition-transform duration-1000"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
                 <div className="absolute top-4 md:top-6 left-4 md:left-6 z-20">
-                  <div className={`px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-white ${project.color}`}>
+                  <div className="px-3 md:px-4 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md bg-white/10 border border-white/10">
                     {project.category}
                   </div>
                 </div>
               </div>
 
-              <div className="p-8 md:p-10 relative">
-                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-6 md:mb-8 leading-tight group-hover:text-brand-purple transition-colors">
+              <div className="p-8 relative z-20 -mt-8">
+                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-6 leading-tight group-hover:text-brand-blue transition-colors">
                   {project.title}
                 </h3>
 
-                <div className="grid grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-8">
-                  <div className="p-2 md:p-3 rounded-xl md:rounded-2xl glass-dark border border-white/5 text-center">
-                    <TrendingUp className="w-3 md:w-4 h-3 md:h-4 text-brand-purple mx-auto mb-1 md:mb-2" />
-                    <div className="text-[8px] md:text-[10px] text-zinc-500 font-bold uppercase mb-1">Growth</div>
-                    <div className="text-[10px] md:text-xs font-black text-white">{project.growth}</div>
+                <div className="grid grid-cols-3 gap-3 mb-8">
+                  <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] text-center">
+                    <TrendingUp className="w-4 h-4 text-brand-blue mx-auto mb-2 opacity-50" />
+                    <div className="text-[8px] text-text-muted font-bold uppercase mb-1">Growth</div>
+                    <div className="text-[10px] md:text-xs font-bold text-white">{project.growth}</div>
                   </div>
-                  <div className="p-2 md:p-3 rounded-xl md:rounded-2xl glass-dark border border-white/5 text-center">
-                    <Users className="w-3 md:w-4 h-3 md:h-4 text-brand-blue mx-auto mb-1 md:mb-2" />
-                    <div className="text-[8px] md:text-[10px] text-zinc-500 font-bold uppercase mb-1">Reach</div>
-                    <div className="text-[10px] md:text-xs font-black text-white">{project.reach}</div>
+                  <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] text-center">
+                    <Users className="w-4 h-4 text-brand-purple mx-auto mb-2 opacity-50" />
+                    <div className="text-[8px] text-text-muted font-bold uppercase mb-1">Reach</div>
+                    <div className="text-[10px] md:text-xs font-bold text-white">{project.reach}</div>
                   </div>
-                  <div className="p-2 md:p-3 rounded-xl md:rounded-2xl glass-dark border border-white/5 text-center">
-                    <Heart className="w-3 md:w-4 h-3 md:h-4 text-red-500 mx-auto mb-1 md:mb-2" />
-                    <div className="text-[8px] md:text-[10px] text-zinc-500 font-bold uppercase mb-1">Eng.</div>
-                    <div className="text-[10px] md:text-xs font-black text-white">{project.engagement}</div>
+                  <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.05] text-center">
+                    <Heart className="w-4 h-4 text-brand-cyan mx-auto mb-2 opacity-50" />
+                    <div className="text-[8px] text-text-muted font-bold uppercase mb-1">Eng.</div>
+                    <div className="text-[10px] md:text-xs font-bold text-white">{project.engagement}</div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-5 md:pt-6 border-t border-white/5">
-                  <div className="flex -space-x-1.5 md:-space-x-2">
-                    <div className="w-6 md:w-8 h-6 md:h-8 rounded-full border-2 border-zinc-900 bg-zinc-800" />
-                    <div className="w-6 md:w-8 h-6 md:h-8 rounded-full border-2 border-zinc-900 bg-zinc-700" />
-                    <div className="w-6 md:w-8 h-6 md:h-8 rounded-full border-2 border-zinc-900 bg-zinc-600 flex items-center justify-center text-[7px] md:text-[8px] font-bold">
+                <div className="flex items-center justify-between pt-5 border-t border-white/[0.05]">
+                  <div className="flex -space-x-2">
+                    <div className="w-8 h-8 rounded-full border-2 border-bg-surface bg-slate-800" />
+                    <div className="w-8 h-8 rounded-full border-2 border-bg-surface bg-slate-700" />
+                    <div className="w-8 h-8 rounded-full border-2 border-bg-surface bg-slate-600 flex items-center justify-center text-[7px] font-bold">
                        +50
                     </div>
                   </div>
-                  <button className="p-2 md:p-3 rounded-full glass hover:bg-white/10 transition-colors cursor-pointer">
-                    <Share2 className="w-3 md:w-4 h-3 md:h-4 text-white" />
+                  <button className="p-2 md:p-3 rounded-xl glass hover:bg-white/10 transition-colors cursor-pointer text-text-muted hover:text-white">
+                    <Share2 className="w-3 md:w-4 h-3 md:h-4" />
                   </button>
                 </div>
               </div>

@@ -50,15 +50,23 @@ export default function App() {
   };
 
   return (
-    <div className="bg-black min-h-screen selection:bg-brand-purple selection:text-white overflow-hidden">
+    <div className="bg-bg-main min-h-screen selection:bg-brand-blue/40 selection:text-white overflow-hidden relative font-sans">
+      {/* Premium Ambient Background Elements */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[-5%] right-[-5%] w-[40%] h-[40%] bg-brand-blue/5 rounded-full blur-[120px]" />
+        <div className="absolute top-[20%] left-[-10%] w-[35%] h-[45%] bg-brand-purple/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[10%] right-[10%] w-[25%] h-[35%] bg-brand-cyan/5 rounded-full blur-[80px]" />
+        <div className="absolute inset-0 bg-glow-top-right" />
+      </div>
+
       {/* Premium Animated Cursor */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-brand-purple pointer-events-none z-[9999] hidden lg:block mix-blend-difference"
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-brand-blue pointer-events-none z-[9999] hidden lg:block mix-blend-difference"
         animate={{
           x: mousePos.x - 16,
           y: mousePos.y - 16,
           scale: isHovering ? 2 : 1,
-          backgroundColor: isHovering ? 'rgba(168, 85, 247, 0.4)' : 'transparent',
+          backgroundColor: isHovering ? 'rgba(59, 130, 246, 0.4)' : 'transparent',
         }}
         transition={{ type: 'spring', damping: 20, stiffness: 250, mass: 0.5 }}
       />
@@ -119,7 +127,7 @@ export default function App() {
               key={i}
               animate={{ height: [`${h * 20}%`, `${h * 100}%`, `${h * 20}%`] }}
               transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.1 }}
-              className="w-1 bg-brand-purple/40 rounded-full"
+              className="w-1 bg-brand-blue/40 rounded-full"
             />
           ))}
         </div>
